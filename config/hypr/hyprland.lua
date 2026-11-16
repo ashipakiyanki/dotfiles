@@ -220,7 +220,7 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(menu))
 
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("crt_manager"))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("~/bin/crt_manager"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("hyprshot -m output --clipboard-only"), { locked = true })
@@ -244,6 +244,7 @@ hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.move({ direction = "left" }
 hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
 hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up" }))
 hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down" }))
+hl.bind(mainMod .. " + SHIFT + C",  hl.dsp.window.move({ monitor = "{{CRT_MONITOR}}" }))
 
 -- {{#each WORKSPACES}}
 hl.bind(mainMod .. ' + {{math @index "+" 1}}', hl.dsp.focus({ workspace = '{{this.str}}{{math @index "+" 1}}' }))
