@@ -13,7 +13,7 @@ local menu = "fuzzel"
 
 hl.on("hyprland.start", function ()
     hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("killall mprisence; sleep 0.1; mprisence")
+    hl.exec_cmd("mprisence")
     hl.exec_cmd("killall cava")
     hl.exec_cmd("sunsetr restart")
     -- {{#if LAPTOP}}
@@ -21,7 +21,6 @@ hl.on("hyprland.start", function ()
     -- {{else}}
     hl.exec_cmd("~/bin/desktop_background")
     -- {{/if}}
-    hl.exec_cmd("~/bin/listen_to_line_in")
     hl.exec_cmd("hyprctl dispatch workspace 1")
     hl.exec_cmd("hyprlock")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
