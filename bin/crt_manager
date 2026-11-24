@@ -3,24 +3,22 @@
 items=$(cat << 'EOF'
 Toggle filter
 640x480@60Hz
-640x480@120Hz
+640x480@160Hz
 1024x768@60Hz
-1024x768@85Hz
-1200x900@72Hz
-1280x240@120Hz
-1440x1080@60Hz
+1024x768@108Hz
+1440x1080@72Hz
+1600x1200@60Hz
 EOF
 )
 
 commands=$(cat << 'EOF'
 hyprshade toggle crt
 hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "640x480@60", position = "{{CRT_X}}x0", scale = 1.0})'
-hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "640x480@120", position = "{{CRT_X}}x0", scale = 1.0})'
+hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "640x480@160", position = "{{CRT_X}}x0", scale = 1.0})'
 hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "1024x768@60", position = "{{CRT_X}}x0", scale = 1.0})'
-hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "1024x768@85", position = "{{CRT_X}}x0", scale = 1.0})'
-hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "1200x900@72", position = "{{CRT_X}}x0", scale = 1.0})'
-hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "1280x240@120", position = "{{CRT_X}}x0",scale = 1.0})'
-hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "1440x1080@60", position = "{{CRT_X}}x0", scale = 1.0})'
+hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "1024x768@108", position = "{{CRT_X}}x0", scale = 1.0})'
+hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "1440x1080@72", position = "{{CRT_X}}x0", scale = 1.0})'
+hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "1600x1200@60", position = "{{CRT_X}}x0", scale = 1.0})'
 EOF
 )
 
