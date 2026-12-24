@@ -168,50 +168,52 @@ hl.device({
     sensitivity = -0.5,
 })
 
-hl.config({ 
-    plugin = {
-        dynamic_cursors = {
-            enabled = true,
-            mode = "stretch",
-            threshold = 2,
-            rotate = {
-                length = 48,
-                offset = 0,
-            },
-
-            tilt = {
-                limit = 5000,
-                activation = "negative_quadratic",
-                window = 100,
-                full = 60,
-            },
-
-            stretch = {
-                limit = 1500,
-                activation = "quadratic",
-                window = 100,
-            },
-
-            shake = {
+if hl.plugin.dynamic_cursors then
+    hl.config({ 
+        plugin = {
+            dynamic_cursors = {
                 enabled = true,
-                threshold = 5.0,
-                speed = 8.0,
-                influence = 0.3,
-                limit = 2.75,
-                timeout = 1500,
-                effects = true,
-                ipc = false,
-            },
+                mode = "stretch",
+                threshold = 2,
+                rotate = {
+                    length = 48,
+                    offset = 0,
+                },
 
-            hyprcursor = {
-                nearest = 2,
-                enabled = true,
-                resolution = -1,
-                fallback = "clientside",
-            },
+                tilt = {
+                    limit = 5000,
+                    activation = "negative_quadratic",
+                    window = 100,
+                    full = 60,
+                },
+
+                stretch = {
+                    limit = 1500,
+                    activation = "quadratic",
+                    window = 100,
+                },
+
+                shake = {
+                    enabled = true,
+                    threshold = 5.0,
+                    speed = 8.0,
+                    influence = 0.3,
+                    limit = 2.75,
+                    timeout = 1500,
+                    effects = true,
+                    ipc = false,
+                },
+
+                hyprcursor = {
+                    nearest = 2,
+                    enabled = true,
+                    resolution = -1,
+                    fallback = "clientside",
+                },
+            }
         }
-    }
-})
+    })
+end
 
 local mainMod = "SUPER"
 
