@@ -4,9 +4,11 @@ items=$(cat << 'EOF'
 Toggle filter
 640x480@60Hz
 640x480@160Hz
+854x480@72Hz
 1024x768@60Hz
 1024x768@108Hz
-1440x1080@72Hz
+1440x1080@75Hz
+1920x1080@72Hz
 1600x1200@60Hz
 EOF
 )
@@ -15,14 +17,16 @@ commands=$(cat << 'EOF'
 hyprshade toggle crt
 hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "640x480@60", position = "{{CRT_X}}x0", scale = 1.0})'
 hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "640x480@160", position = "{{CRT_X}}x0", scale = 1.0})'
+hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "854x480@72", position = "{{CRT_X}}x0", scale = 1.0})'
 hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "1024x768@60", position = "{{CRT_X}}x0", scale = 1.0})'
 hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "1024x768@108", position = "{{CRT_X}}x0", scale = 1.0})'
-hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "1440x1080@72", position = "{{CRT_X}}x0", scale = 1.0})'
+hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "1440x1080@75", position = "{{CRT_X}}x0", scale = 1.0})'
+hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "1920x1080@72", position = "{{CRT_X}}x0", scale = 1.0})'
 hyprctl eval 'hl.monitor({output = "{{CRT_MONITOR}}", mode = "1600x1200@60", position = "{{CRT_X}}x0", scale = 1.0})'
 EOF
 )
 
-idx=$(echo "$items" | fuzzel -d --no-sort -w 16 -l 7 --index -C 0000C0ff)
+idx=$(echo "$items" | fuzzel -d --no-sort -w 16 -l 9 --index -C 0000C0ff)
 exit_code=$?
 ((idx++))
 if [ "$exit_code" -eq 0 ]; then
